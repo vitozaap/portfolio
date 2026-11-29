@@ -18,6 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
 import Education from "./components/education"
 import Career from "./components/career"
 import Social from "./components/social"
+import Projects from "./components/projects"
 
 export function App() {
   const educationRef = useRef<HTMLDivElement>(null)
@@ -110,7 +111,7 @@ export function App() {
         <Section>
           <Subtitle>PROJETOS</Subtitle>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            
+            <Projects/>
           </div>
         </Section>
         <Section>
