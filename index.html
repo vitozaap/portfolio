@@ -15,6 +15,21 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f8f8f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)" />
+    <!-- Aplica o tema antes do primeiro paint: evita o flash claro e faz a
+         barra do navegador (iOS) seguir o tema escolhido, não o do sistema -->
+    <script>
+      try {
+        const stored = localStorage.getItem("theme")
+        const dark =
+          stored === "dark" ||
+          (stored !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.classList.add(dark ? "dark" : "light")
+        for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+          meta.setAttribute("content", dark ? "#1a1a19" : "#f8f8f7")
+        }
+      } catch (_) {}
+    </script>
 
     <link rel="canonical" href="https://www.vitozap.dev/" />
     <meta property="og:type" content="website" />

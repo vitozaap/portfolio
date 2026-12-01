@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react"
 import { Check, Copy } from "lucide-react"
 import { useEffect, useId, useState } from "react"
+import { useReveal } from "@/hooks/use-reveal"
 import { socials } from "./social"
 import { Paragraph, Title } from "./typography"
 import { Button } from "./ui/button"
@@ -71,8 +72,10 @@ function CopyEmailButton() {
 }
 
 export default function Footer() {
+  const ref = useReveal<HTMLElement>()
+
   return (
-    <footer className="flex flex-col gap-16 pt-4 pb-8">
+    <footer ref={ref} className="flex flex-col gap-16 pt-4 pb-8">
       <WavyDivider />
       <div className="flex flex-col gap-3">
         <Title>Procurando alguém para o seu time? Vamos conversar.</Title>
