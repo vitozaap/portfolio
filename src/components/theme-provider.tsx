@@ -16,6 +16,12 @@ type ThemeProviderState = {
 }
 
 const COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)"
+
+// Mesmas cores de --background; usadas na barra do navegador (theme-color)
+const THEME_COLORS: Record<ResolvedTheme, string> = {
+  light: "#f8f8f7",
+  dark: "#1a1a19",
+}
 const THEME_VALUES: Theme[] = ["dark", "light", "system"]
 
 const ThemeProviderContext = React.createContext<
@@ -111,6 +117,14 @@ export function ThemeProvider({
 
       root.classList.remove("light", "dark")
       root.classList.add(resolvedTheme)
+
+      // As duas metas (claro/escuro do sistema) recebem a cor do tema do site,
+      // senão a barra do Safari fica clara com o site no modo escuro
+      for (const meta of document.querySelectorAll(
+        'meta[name="theme-color"]'
+      )) {
+        meta.setAttribute("content", THEME_COLORS[resolvedTheme])
+      }
 
       if (restoreTransitions) {
         restoreTransitions()
