@@ -120,7 +120,7 @@ function ExternalLinkIcon() {
 function ProviderIcon({ icon }: { icon?: string | IconifyIcon }) {
   return (
     <ItemMedia className="size-8 rounded-md border bg-background">
-      <Icon icon={icon ?? "lucide:graduation-cap"} width={16} />
+      <Icon icon={icon ?? "lucide:graduation-cap"} className="size-4" />
     </ItemMedia>
   )
 }
@@ -148,7 +148,7 @@ function InProgressCard({
         <Progress
           value={progress ?? 0}
           aria-label={`Progresso em ${title}`}
-          className="**:data-[slot=progress-indicator]:bg-amber-500 **:data-[slot=progress-track]:h-1.5"
+          className="**:data-[slot=progress-indicator]:bg-amber-500 **:data-[slot=progress-track]:h-1.5 **:data-[slot=progress-track]:bg-foreground/10"
         />
         <p className="text-muted-foreground">
           {description ?? `${progress}% concluído · ${date}`}

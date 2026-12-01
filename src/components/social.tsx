@@ -7,7 +7,7 @@ type SocialMedia = {
   url: string
 }
 
-const socials: SocialMedia[] = [
+export const socials: SocialMedia[] = [
   {
     title: "Linkedin",
     icon: "simple-icons:linkedin",

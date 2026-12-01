@@ -17,3 +17,9 @@ export function compareDatesDesc(a: string, b: string) {
   if (aYears.end !== bYears.end) return bYears.end - aYears.end
   return bYears.start - aYears.start
 }
+
+// "2025-11-30" -> Date local (evita o deslocamento de fuso do new Date(iso))
+export function parseISODate(date: string) {
+  const [year, month, day] = date.split("-").map(Number)
+  return new Date(year, month - 1, day)
+}

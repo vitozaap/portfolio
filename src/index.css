@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/montserrat";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -125,7 +126,30 @@
   body {
     @apply bg-background text-foreground;
     }
+  /* Escala do site: tudo é medido em rem, então aumentar a fonte raiz
+     amplia textos, ícones, imagens e espaçamentos na mesma proporção.
+     Em % para respeitar o tamanho de fonte escolhido no navegador */
   html {
     @apply font-mono;
+    font-size: 112.5%;
     }
+  @media (width >= 40rem) {
+    html {
+      font-size: 125%;
+    }
+  }
+}
+
+/* Cantos em squircle onde o navegador suporta; o raio aumenta para compensar
+   a curva mais suave e manter a mesma percepção de arredondamento */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius: 1.25rem;
+  }
+
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
 }

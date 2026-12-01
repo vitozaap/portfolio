@@ -3,11 +3,14 @@ import {
   Item,
   ItemContent,
   ItemDescription,
+  ItemFooter,
   ItemHeader,
   ItemMedia,
   ItemTitle,
 } from "./ui/item"
 import { Badge } from "./ui/badge"
+import { TechStack } from "./tech-stack"
+import type { TechnologyName } from "./technologies"
 
 type Status = "Ativo" | "Desenvolvimento" | "Finalizado" | "Manutenção"
 
@@ -24,6 +27,7 @@ type Project = {
   status: Status
   icon?: string | IconifyIcon
   url: string
+  stack: TechnologyName[]
 }
 
 export const projects: Project[] = [
@@ -33,6 +37,17 @@ export const projects: Project[] = [
       "Compressor de vídeo web com processamento em nuvem. Redução de tamanho de arquivo em até -90%",
     status: "Ativo",
     url: "https://github.com/vitozaap/saturn-api",
+    stack: [
+      "Nest",
+      "Typescript",
+      "PrismaORM",
+      "PostgreSQL",
+      "BullMQ",
+      "Redis",
+      "better-auth",
+      "Docker",
+      "Amazon Web Services",
+    ],
   },
   {
     title: "Modelo N-grama",
@@ -40,6 +55,7 @@ export const projects: Project[] = [
       "Modelo capaz de prever palavras dado um contexto usando grafos e treinado com contexto de PDFs.",
     status: "Finalizado",
     url: "https://github.com/vitozaap/ngrama",
+    stack: ["Java", "Spring Boot", "React", "Typescript", "Vite"],
   },
   {
     title: "Portfolio",
@@ -47,6 +63,7 @@ export const projects: Project[] = [
       "Este portfólio que está vendo :). Dê uma olhada em seu código fonte.",
     status: "Ativo",
     url: "https://github.com/vitozaap/portfolio",
+    stack: ["React", "Typescript", "Vite", "shadcn/ui"],
   },
   {
     title: "Ffmpeg CLI Wrapper",
@@ -54,20 +71,21 @@ export const projects: Project[] = [
       "Wrapper em formato CLI do ffmpeg feito em python capaz de converter e comprimir arquivos de vídeo. Usei como projeto final do curso de Harvard.",
     status: "Manutenção",
     url: "https://github.com/vitozaap/cs50-python-final-project",
+    stack: ["Python"],
   },
 ]
 
 export default function Projects() {
-  return projects.map(({ title, about, status, icon, url }) => (
+  return projects.map(({ title, about, status, icon, url, stack }) => (
     <Item
       key={title}
       variant="outline"
-      className="items-start"
+      className="flex-col flex-nowrap items-stretch"
       render={
         <a href={url} target="_blank" rel="noopener noreferrer">
-          <ItemHeader className="justify-start">
+          <ItemHeader className="basis-auto justify-start">
             <ItemMedia className="size-7 rounded-md border">
-              <Icon icon={icon ? icon : "simple-icons:github"} width={16} />
+              <Icon icon={icon ? icon : "simple-icons:github"} className="size-4" />
             </ItemMedia>
             <ItemTitle className="font-heading">
               {title}
@@ -77,6 +95,9 @@ export default function Projects() {
           <ItemContent>
             <ItemDescription>{about}</ItemDescription>
           </ItemContent>
+          <ItemFooter className="basis-auto">
+            <TechStack stack={stack} />
+          </ItemFooter>
         </a>
       }
     />

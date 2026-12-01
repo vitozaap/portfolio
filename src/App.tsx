@@ -1,4 +1,3 @@
-import { useRef } from "react"
 import { Section } from "./components/section"
 import { ThemeSwitcher } from "./components/theme-switcher"
 import { Paragraph, Subtitle, Title } from "./components/typography"
@@ -13,61 +12,54 @@ import { Icon } from "@iconify/react"
 import Me from "./assets/me.jpeg"
 import { FaAws } from "react-icons/fa"
 import { Button } from "./components/ui/button"
-import { technologies } from "./components/technologies"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
+import Technologies from "./components/technologies"
 import Education from "./components/education"
 import Career from "./components/career"
 import Social from "./components/social"
 import Projects from "./components/projects"
+import Contributions from "./components/contributions"
+import Footer from "./components/footer"
+import ProfileCards from "./components/profile-cards"
+import { ProgressiveBlur } from "./components/progressive-blur"
+import { useSmoothScroll } from "./hooks/use-smooth-scroll"
 
 export function App() {
-  const educationRef = useRef<HTMLDivElement>(null)
-
-  function scrollToEducation() {
-    // Aguarda o painel montar caso a aba ativa fosse outra
-    requestAnimationFrame(() => {
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-      educationRef.current?.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "center",
-      })
-    })
-  }
+  useSmoothScroll()
 
   return (
-    <div className="flex min-h-svh p-2 items-center flex-col">
-      <div className="w-full p-2 min-h-28">
-        <ThemeSwitcher />
-      </div>
-      <div className="flex flex-col max-w-2xl gap-6">
-        <Section>
+    <div className="flex min-h-svh p-2 pt-28 items-center flex-col">
+      <ProgressiveBlur />
+      <div className="flex flex-col max-w-2xl gap-12">
+        <Section className="flex-row items-center justify-between">
           <Avatar size="lg">
             <AvatarImage src={Me} alt="@vitozaap" />
             <AvatarFallback>V</AvatarFallback>
             <AvatarBadge className="bg-green-600 dark:bg-green-800" />
           </Avatar>
+          <ThemeSwitcher />
         </Section>
         <Section>
-          <Title>
-            Prazer,{" "}
-            <Button
-              variant={"link"}
-              className={
-                "font-heading text-lg p-0! font-semibold text-blue-500 dark:text-blue-400"
-              }
-            >
-              <a
-                href="https://linkedin.com/in/vitomenezes"
-                target="_blank"
-                rel="noopener noreferrer"
+          <div className="flex flex-wrap items-center gap-2">
+            <Title>
+              Prazer,{" "}
+              <Button
+                variant={"link"}
+                className={
+                  "font-heading text-lg p-0! font-semibold text-blue-500 dark:text-blue-400"
+                }
               >
-                Victor Santos
-              </a>
-            </Button>
-            !
-          </Title>
+                <a
+                  href="https://linkedin.com/in/vitomenezes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Victor Santos
+                </a>
+              </Button>
+              !
+            </Title>
+            <ProfileCards />
+          </div>
           <Paragraph>
             Programador fullstack apaixonado por tecnologia. Em busca de um
             estágio aqui em{" "}
@@ -93,46 +85,19 @@ export function App() {
             </Badge>
           </Paragraph>
         </Section>
-        <Section>
-          <Subtitle>TECNOLOGIAS</Subtitle>
-          <Paragraph>
-            Essas são as tecnologias que tenho familiaridade e/ou projetos
-            desenvolvidos dentro e fora de minha vida acadêmica:
-          </Paragraph>
-          <div className="flex flex-wrap gap-2">
-            {technologies.map(({ name, icon }) => (
-              <Badge key={name} variant={"outline"}>
-                <Icon icon={icon} data-icon="inline-start" />
-                {name}
-              </Badge>
-            ))}
-          </div>
-        </Section>
+
         <Section>
           <Subtitle>PROJETOS</Subtitle>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Projects/>
+          <div className="flex flex-col gap-2">
+            <Projects />
           </div>
         </Section>
         <Section>
-          <Subtitle>trajetória</Subtitle>
-
-          <Tabs defaultValue={"education"}>
-            <TabsList>
-              <TabsTrigger value={"education"} onClick={scrollToEducation}>
-                Educação
-              </TabsTrigger>
-              <TabsTrigger value={"career"}>Carreira</TabsTrigger>
-            </TabsList>
-            <div className="flex flex-col gap-2 w-full">
-              <TabsContent value={"education"} ref={educationRef}>
-                <Education />
-              </TabsContent>
-              <TabsContent value={"career"}>
-                <Career />
-              </TabsContent>
-            </div>
-          </Tabs>
+          <Subtitle>Contribuições</Subtitle>
+          <Paragraph>
+            Minha atividade no GitHub ao longo do último ano:
+          </Paragraph>
+          <Contributions />
         </Section>
         <Section>
           <Subtitle>Social</Subtitle>
@@ -141,6 +106,23 @@ export function App() {
             <Social />
           </div>
         </Section>
+        <Section>
+          <Subtitle>Carreira</Subtitle>
+          <Career />
+        </Section>
+        <Section>
+          <Subtitle>Educação</Subtitle>
+          <Education />
+        </Section>
+        <Section>
+          <Subtitle>TECNOLOGIAS</Subtitle>
+          <Paragraph>
+            Essas são as tecnologias que tenho familiaridade e/ou projetos
+            desenvolvidos dentro e fora de minha vida acadêmica:
+          </Paragraph>
+          <Technologies />
+        </Section>
+        <Footer />
       </div>
     </div>
   )
