@@ -11,6 +11,7 @@ import {
 import { Badge } from "./ui/badge"
 import { TechStack } from "./tech-stack"
 import type { TechnologyName } from "./technologies"
+import proteuIcon from "../assets/apple-icon.png"
 
 type Status = "Ativo" | "Desenvolvimento" | "Finalizado" | "Manutenção"
 
@@ -26,17 +27,19 @@ type Project = {
   about: string
   status: Status
   icon?: string | IconifyIcon
+  image?: string
   url: string
   stack: TechnologyName[]
 }
 
 export const projects: Project[] = [
   {
-    title: "Squish",
+    title: "Proteu",
     about:
-      "Compressor de vídeo web com processamento em nuvem. Redução de tamanho de arquivo em até -90%",
+      "App de ferramentas para vídeos e imagens com processamento em nuvem. Destaque para compressor de vídeo com até 90% de redução do tamanho.",
     status: "Ativo",
-    url: "https://github.com/vitozaap/saturn-api",
+    url: "https://proteu.pro",
+    image: proteuIcon,
     stack: [
       "Nest",
       "Typescript",
@@ -76,7 +79,7 @@ export const projects: Project[] = [
 ]
 
 export default function Projects() {
-  return projects.map(({ title, about, status, icon, url, stack }) => (
+  return projects.map(({ title, about, status, icon, image, url, stack }) => (
     <Item
       key={title}
       variant="outline"
@@ -84,8 +87,12 @@ export default function Projects() {
       render={
         <a href={url} target="_blank" rel="noopener noreferrer">
           <ItemHeader className="basis-auto justify-start">
-            <ItemMedia className="size-7 rounded-md border">
-              <Icon icon={icon ? icon : "simple-icons:github"} className="size-4" />
+            <ItemMedia className="size-7 overflow-hidden rounded-md border">
+              {image ? (
+                <img src={image} alt="" className="size-full object-cover" />
+              ) : (
+                <Icon icon={icon ? icon : "simple-icons:github"} className="size-4" />
+              )}
             </ItemMedia>
             <ItemTitle className="font-heading">
               {title}
